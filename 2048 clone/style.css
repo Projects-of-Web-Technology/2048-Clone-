@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background: #faf8ef;
+  color: #776e65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #faf8ef 0%, #f5e7c9 100%);
+}
+
+.game-shell {
+  width: min(92vw, 500px);
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 2.3rem;
+  color: #776e65;
+}
+
+p {
+  margin: 0;
+  color: #776e65;
+}
+
+.score-panel {
+  display: flex;
+  gap: 8px;
+}
+
+.score-card {
+  min-width: 90px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #bbada0;
+  color: white;
+  text-align: center;
+}
+
+.score-card span {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.score-card strong {
+  font-size: 1.2rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+button {
+  border: none;
+  border-radius: 999px;
+  background: #8f7a66;
+  color: white;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: #776255;
+}
+
+.board-wrapper {
+  position: relative;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #bbada0;
+}
+
+.cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(238, 228, 218, 0.35);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #776e65;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cell.tile-2 { background: #eee4da; color: #776e65; }
+.cell.tile-4 { background: #ede0c8; color: #776e65; }
+.cell.tile-8 { background: #f2b179; color: white; }
+.cell.tile-16 { background: #f59563; color: white; }
+.cell.tile-32 { background: #f67c5f; color: white; }
+.cell.tile-64 { background: #f65e3b; color: white; }
+.cell.tile-128 { background: #edcf72; color: white; }
+.cell.tile-256 { background: #edcc61; color: white; }
+.cell.tile-512 { background: #edc850; color: white; }
+.cell.tile-1024 { background: #edc53f; color: white; }
+.cell.tile-2048 { background: #edc22e; color: white; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: rgba(250, 248, 239, 0.9);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+@media (max-width: 560px) {
+  .game-shell {
+    padding: 18px;
+  }
+
+  .top-bar,
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .score-panel {
+    width: 100%;
+  }
+
+  .score-card {
+    flex: 1;
+  }
+
+  .cell {
+    font-size: 1.25rem;
+  }
+}
